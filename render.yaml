@@ -1,0 +1,23 @@
+# Blueprint do Render: banco PostgreSQL + um serviço web (site + API)
+databases:
+  - name: mandacaru-match-db
+    plan: free
+    region: oregon
+    postgresMajorVersion: "16"
+
+services:
+  - type: web
+    name: mandacaru-match
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: mandacaru-match-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true

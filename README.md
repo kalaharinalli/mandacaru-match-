@@ -174,3 +174,8 @@ No workflow gerado, adicione a variável de build:
 env:
   VITE_API_URL: https://mandacaru-match-api.azurewebsites.net
 ```
+
+## Deploy no Render (gratuito)
+
+O arquivo `render.yaml` cria um PostgreSQL gratuito e **um único serviço web** (Docker, `Dockerfile` na raiz)
+que compila o React e serve o site em `/` e a API em `/api` (`app/server.py`). No Render: *New → Blueprint* e escolha este repositório.
