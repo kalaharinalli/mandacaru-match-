@@ -1,0 +1,11 @@
+fastapi==0.115.14
+uvicorn[standard]==0.32.1
+SQLAlchemy==2.0.59
+pydantic[email]==2.13.5
+PyJWT==2.15.0
+bcrypt==4.3.0
+python-multipart==0.0.32
+psycopg[binary]==3.3.10
+# testes
+pytest==9.1.1
+httpx==0.29.0
