@@ -144,3 +144,33 @@ Os testes cobrem:
 - Testes de usabilidade com beta testers do ecossistema (questionário SUS)
 
 > Todos os perfis de demonstração são fictícios.
+
+## Deploy gratuito no Azure (Azure for Students)
+
+| Parte | Serviço | Custo |
+|---|---|---|
+| Front-end (React) | Azure Static Web Apps — plano Free | grátis |
+| API (FastAPI) | Azure App Service — plano F1 (Linux, Python 3.12) | grátis (cota diária de CPU) |
+| Banco | Azure Database for PostgreSQL Flexible Server B1MS | grátis por 12 meses (750 h/mês) — ou SQLite no próprio App Service |
+
+**1. API (App Service F1)** — com a Azure CLI, dentro de `backend/`:
+```bash
+az login
+az webapp up --name mandacaru-match-api --runtime PYTHON:3.12 --sku F1 --location brazilsouth
+az webapp config set --name mandacaru-match-api --resource-group <grupo> --startup-file "sh startup.sh"
+az webapp config appsettings set --name mandacaru-match-api --resource-group <grupo> --settings \
+  SCM_DO_BUILD_DURING_DEPLOYMENT=true \
+  JWT_SECRET=<chave-longa-aleatoria> \
+  CORS_ORIGINS=https://<seu-site>.azurestaticapps.net \
+  DATABASE_URL=sqlite:////home/mandacaru.db
+```
+Para usar PostgreSQL, troque `DATABASE_URL` por
+`postgresql+psycopg://<usuario>:<senha>@<servidor>.postgres.database.azure.com:5432/postgres?sslmode=require`.
+
+**2. Front-end (Static Web Apps Free)** — no portal: *Static Web Apps → Criar → plano Free → GitHub* (este repositório, branch `main`),
+predefinição **React/Vite**, *App location* `frontend`, *Output location* `dist`.
+No workflow gerado, adicione a variável de build:
+```yaml
+env:
+  VITE_API_URL: https://mandacaru-match-api.azurewebsites.net
+```
